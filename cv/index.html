@@ -844,6 +844,37 @@ body{padding:28px}
  .tag { font-size: 8.4pt; line-height: 1.18; }
  .language-level { font-size: 8.3pt; }
 }
+
+/* CV web · detalle editorial y movimiento discreto; sin cambios de impresión. */
+@media screen {
+  .page {
+    background-image: radial-gradient(ellipse at 92% 0%, rgba(147,171,153,.12), transparent 34%);
+  }
+  .header-ornament { opacity:.22; }
+  .header::after {
+    height:1px;
+    background:linear-gradient(90deg, #335c53 0%, rgba(142,119,74,.48) 37%, rgba(51,92,83,.12) 76%, transparent 100%);
+    transform-origin:left center;
+  }
+  .guide-entry {
+    background:linear-gradient(105deg, rgba(221,232,225,.52), rgba(251,250,246,0) 92%);
+    border-left-color:#6f8e80;
+  }
+  .photo { box-shadow:0 3px 12px rgba(23,63,55,.10); }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .header-ornament { animation:cv-ornament-in 1050ms cubic-bezier(.2,.65,.25,1) both; }
+  .header::after { animation:cv-rule-in 850ms cubic-bezier(.2,.65,.25,1) both; }
+}
+@keyframes cv-ornament-in {
+  from { opacity:.04; transform:translateX(-7px); }
+  to { opacity:.22; transform:translateX(0); }
+}
+@keyframes cv-rule-in {
+  from { transform:scaleX(.18); opacity:.25; }
+  to { transform:scaleX(1); opacity:1; }
+}
+
 </style>
 </head>
 
